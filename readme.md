@@ -145,7 +145,7 @@ readix/
 
 ## Deployment
 
-Readix can be deployed using [Vercel](https://vercel.com/).
+Readix can be deployed using [Vercel](https://readix-builder.vercel.app/).
 
 Recommended deployment settings:
 
