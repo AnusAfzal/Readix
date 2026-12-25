@@ -92,25 +92,21 @@ export default function ProjectForm({ editingProject, onSave, onCancelEdit }) {
       key={formKey}
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-lg border p-4 sm:p-5"
+      className="rounded-[12px] border p-4 sm:p-5"
       style={{
         backgroundColor: 'var(--bg-canvas)',
-        borderColor: editingProject ? 'var(--accent-blue)' : 'var(--border-default)',
+        borderColor: editingProject ? 'var(--accent-border)' : 'var(--border-default)',
       }}
     >
-      <div className="mb-4 flex items-center justify-between gap-2">
-        <h2 className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>
           {editingProject ? 'Edit Project' : 'Add a Featured Project'}
         </h2>
         {editingProject && (
           <button
             type="button"
             onClick={onCancelEdit}
-            className="inline-flex items-center gap-1 rounded border px-2.5 py-1 text-xs font-medium"
-            style={{
-              borderColor: 'var(--border-default)',
-              color: 'var(--text-secondary)',
-            }}
+            className="rd-btn rd-btn-quiet rd-btn-sm"
           >
             <X className="h-3.5 w-3.5" aria-hidden="true" />
             Cancel edit
@@ -181,15 +177,10 @@ export default function ProjectForm({ editingProject, onSave, onCancelEdit }) {
         />
       </div>
 
-      <div className="mt-4 flex justify-end gap-2">
+      <div className="mt-5 flex justify-end gap-2">
         <button
           type="submit"
-          className="inline-flex h-8 items-center gap-1.5 rounded-md border px-3.5 text-[13px] font-medium transition-colors hover:opacity-90"
-          style={{
-            borderColor: 'var(--accent-blue)',
-            backgroundColor: 'var(--accent-blue)',
-            color: '#FFFFFF',
-          }}
+          className="rd-btn rd-btn-primary rd-btn-sm"
         >
           {editingProject ? (
             <>

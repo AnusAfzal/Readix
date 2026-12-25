@@ -108,8 +108,8 @@ export default function SocialLinks() {
               <button
                 type="button"
                 onClick={handleAutofillGithub}
-                className="mt-1.5 text-xs font-medium hover:underline"
-                style={{ color: 'var(--accent-blue)' }}
+                className="mt-2 inline-flex min-h-[34px] items-center text-xs font-medium hover:underline"
+                style={{ color: 'var(--accent-link)' }}
               >
                 Fill https://github.com/{personalInfo.githubUsername.trim()}
               </button>
@@ -176,13 +176,13 @@ export default function SocialLinks() {
 
         {/* Custom Social Links */}
         <div
-          className="rounded-md border p-4"
+          className="rounded-[12px] border p-4 sm:p-5"
           style={{
             borderColor: 'var(--border-default)',
             backgroundColor: 'var(--bg-canvas)',
           }}
         >
-          <h2 className="text-[13px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+          <h2 className="text-[13px] font-medium" style={{ color: 'var(--text-primary)' }}>
             Other Links
           </h2>
           <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -203,7 +203,7 @@ export default function SocialLinks() {
                   if (customError) setCustomError('');
                 }}
                 placeholder="Platform (e.g. YouTube)"
-                className="readix-input w-full px-3 py-1.5 text-[13px]"
+                className="readix-input w-full px-3.5 py-2 text-base sm:text-[13px]"
                 maxLength={40}
               />
             </div>
@@ -224,7 +224,7 @@ export default function SocialLinks() {
                 autoCorrect="off"
                 autoCapitalize="none"
                 spellCheck={false}
-                className="readix-input w-full px-3 py-1.5 text-[13px]"
+                className="readix-input w-full px-3.5 py-2 text-base sm:text-[13px]"
               />
             </div>
 
@@ -232,12 +232,7 @@ export default function SocialLinks() {
               <button
                 type="button"
                 onClick={handleAddCustomLink}
-                className="inline-flex h-[34px] w-full items-center justify-center gap-1 rounded-md border px-3 text-[13px] font-medium transition-colors hover:opacity-90"
-                style={{
-                  borderColor: 'var(--border-default)',
-                  backgroundColor: 'var(--bg-surface)',
-                  color: 'var(--text-primary)',
-                }}
+                className="rd-btn rd-btn-secondary rd-btn-sm mt-2 w-full sm:mt-0"
               >
                 <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 Add
@@ -281,7 +276,7 @@ export default function SocialLinks() {
                     type="button"
                     onClick={() => handleRemoveCustomLink(item.id)}
                     aria-label={`Remove ${item.label}`}
-                    className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded transition-opacity hover:opacity-80"
+                    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-80"
                     style={{ color: 'var(--danger)' }}
                   >
                     <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />

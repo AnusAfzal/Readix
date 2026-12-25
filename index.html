@@ -12,15 +12,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet" />
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D1117' stroke='%2330363D' stroke-width='2'/%3E%3Cpath d='M9 9h9.5a4.5 4.5 0 0 1 0 9H13v5H9V9zm4 3v3h5.2a1.5 1.5 0 0 0 0-3H13z' fill='%23E6EDF3'/%3E%3Cpath d='M18.5 18l4.5 5h-4.2l-3.8-4.5z' fill='%232F81F7'/%3E%3C/svg%3E" />
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121514' stroke='%232F3631' stroke-width='1.75'/%3E%3Cpath d='M9.5 9.5H17.5C20.2614 9.5 22.5 11.7386 22.5 14.5C22.5 17.2614 20.2614 19.5 17.5 19.5H13V23H9.5V9.5ZM13 12.75V16.25H17.2C18.1941 16.25 19 15.4665 19 14.5C19 13.5335 18.1941 12.75 17.2 12.75H13Z' fill='%23F3F1EA'/%3E%3Cpath d='M17.8 18.8L22.8 23H18.4L14.8 19.5L17.8 18.8Z' fill='%23A6D4BA'/%3E%3C/svg%3E" />
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('readix-theme');
-        var scheme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var scheme = saved === 'light' || saved === 'dark' ? saved : (prefersLight ? 'light' : 'dark');
         var meta = document.querySelector('meta[name="color-scheme"]');
         if (meta) meta.setAttribute('content', scheme);
         document.documentElement.dataset.theme = scheme;

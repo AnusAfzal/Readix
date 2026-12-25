@@ -20,16 +20,16 @@ export default function SocialLinkInput({
   const describedBy = [hintId, errorId].filter(Boolean).join(' ') || undefined;
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-2">
       <label
         htmlFor={id}
-        className="flex items-center gap-1.5 text-[13px] font-medium"
+        className="flex items-center gap-2 text-[13px] font-medium"
         style={{ color: 'var(--text-primary)' }}
       >
         {Icon && (
           <Icon
             className="h-3.5 w-3.5 shrink-0"
-            style={{ color: 'var(--text-secondary)' }}
+            style={{ color: 'var(--text-muted)' }}
             aria-hidden="true"
           />
         )}
@@ -37,7 +37,7 @@ export default function SocialLinkInput({
       </label>
 
       {hint && (
-        <span id={hintId} className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+        <span id={hintId} className="-mt-1 text-xs" style={{ color: 'var(--text-secondary)' }}>
           {hint}
         </span>
       )}
@@ -56,12 +56,13 @@ export default function SocialLinkInput({
         spellCheck={false}
         aria-invalid={error ? 'true' : 'false'}
         aria-describedby={describedBy}
-        className="readix-input w-full px-3 py-2 text-base sm:text-[13px]"
+        className="readix-input w-full px-3.5 py-2.5 text-base sm:text-[13px]"
       />
 
       {error && (
         <p
           id={errorId}
+          role="alert"
           className="flex items-start gap-1.5 text-xs font-medium"
           style={{ color: 'var(--danger)' }}
         >

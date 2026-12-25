@@ -16,22 +16,22 @@ export default function StepProgress({ currentStep }) {
     <>
       {/* Mobile / Tablet Compact Progress Header (< lg) */}
       <div
-        className="mb-6 rounded-lg border p-3.5 lg:hidden"
+        className="mb-7 rounded-[14px] border p-4 lg:hidden"
         style={{
           borderColor: 'var(--border-default)',
           backgroundColor: 'var(--bg-surface)',
         }}
       >
-        <div className="mb-2 flex items-center justify-between gap-2 text-xs">
-          <div className="flex items-center gap-2">
-            <span className="font-mono font-semibold" style={{ color: 'var(--accent-blue)' }}>
+        <div className="mb-3 flex items-center justify-between gap-2 text-xs">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <span className="font-mono font-medium" style={{ color: 'var(--accent-link)' }}>
               {String(currentStep).padStart(2, '0')}/{String(totalSteps).padStart(2, '0')}
             </span>
-            <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
+            <span className="truncate font-medium" style={{ color: 'var(--text-primary)' }}>
               {currentMeta?.label}
             </span>
           </div>
-          <span className="font-mono text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+          <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
             {percent}%
           </span>
         </div>
@@ -41,10 +41,10 @@ export default function StepProgress({ currentStep }) {
           style={{ backgroundColor: 'var(--bg-elevated)' }}
         >
           <div
-            className="h-full rounded-full transition-all duration-200"
+            className="h-full rounded-full transition-all duration-300"
             style={{
               width: `${percent}%`,
-              backgroundColor: 'var(--accent-blue)',
+              backgroundColor: 'var(--accent-link)',
             }}
           />
         </div>
@@ -56,16 +56,19 @@ export default function StepProgress({ currentStep }) {
         />
       </div>
 
-      {/* Desktop Compact Left Step Rail (lg+) */}
-      <aside className="hidden w-52 shrink-0 lg:block">
-        <div className="sticky top-20">
-          <div className="mb-3 flex items-center justify-between px-2.5 text-[11px] font-medium uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>
+      {/* Desktop Left Step Rail (lg+) */}
+      <aside className="hidden w-56 shrink-0 lg:block">
+        <div className="sticky top-24">
+          <div
+            className="mb-4 flex items-center justify-between px-3 text-[11px] font-medium uppercase tracking-[0.14em]"
+            style={{ color: 'var(--text-muted)' }}
+          >
             <span>Steps</span>
             <span className="font-mono">{currentStep}/{totalSteps}</span>
           </div>
 
           <nav aria-label="Builder steps">
-            <ol className="space-y-0.5">
+            <ol className="space-y-1">
               {WIZARD_STEPS.map((step) => {
                 const isCurrent = step.number === currentStep;
                 const isDone = step.number < currentStep;
@@ -73,33 +76,27 @@ export default function StepProgress({ currentStep }) {
                   step.number === 1 || personalInfoValid || isCurrent || isDone;
 
                 const inner = (
-                  <div className="flex w-full items-center justify-between gap-2">
-                    <div className="flex min-w-0 items-center gap-2.5">
+                  <div className="flex w-full items-center justify-between gap-2.5">
+                    <div className="flex min-w-0 items-center gap-3">
                       <span
-                        className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-medium"
+                        className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full font-mono text-[11px] font-medium"
                         style={{
-                          backgroundColor: isCurrent
-                            ? 'var(--accent-blue)'
-                            : isDone
-                              ? 'var(--accent-green-subtle)'
-                              : 'var(--bg-surface)',
+                          backgroundColor: isCurrent ? 'var(--accent)' : 'transparent',
                           color: isCurrent
-                            ? '#FFFFFF'
+                            ? 'var(--accent-on)'
                             : isDone
-                              ? 'var(--accent-green)'
+                              ? 'var(--accent-link)'
                               : 'var(--text-muted)',
-                          border: isCurrent
-                            ? 'none'
-                            : `1px solid ${
-                                isDone ? 'var(--accent-green)' : 'var(--border-default)'
-                              }`,
+                          border: `1px solid ${
+                            isCurrent
+                              ? 'var(--accent)'
+                              : isDone
+                                ? 'var(--accent-border)'
+                                : 'var(--border-default)'
+                          }`,
                         }}
                       >
-                        {isDone ? (
-                          <Check className="h-3 w-3" aria-hidden="true" />
-                        ) : (
-                          step.number
-                        )}
+                        {isDone ? <Check className="h-3 w-3" aria-hidden="true" /> : step.number}
                       </span>
                       <span className="truncate">{step.label}</span>
                     </div>
@@ -112,19 +109,13 @@ export default function StepProgress({ currentStep }) {
                       <Link
                         to={step.path}
                         aria-current={isCurrent ? 'step' : undefined}
-                        className="flex items-center rounded-md px-2.5 py-2 text-[13px] transition-colors"
+                        className="flex min-h-[42px] items-center rounded-lg px-3 py-2 text-[13px] transition-colors"
                         style={{
-                          backgroundColor: isCurrent
-                            ? 'var(--bg-surface)'
-                            : 'transparent',
-                          color: isCurrent
-                            ? 'var(--text-primary)'
-                            : isDone
-                              ? 'var(--text-secondary)'
-                              : 'var(--text-secondary)',
+                          backgroundColor: isCurrent ? 'var(--bg-surface)' : 'transparent',
+                          color: isCurrent ? 'var(--text-primary)' : 'var(--text-secondary)',
                           fontWeight: isCurrent ? 500 : 400,
                           boxShadow: isCurrent
-                            ? 'inset 2px 0 0 var(--accent-blue)'
+                            ? 'inset 2px 0 0 var(--accent-link)'
                             : 'none',
                         }}
                       >
@@ -132,7 +123,7 @@ export default function StepProgress({ currentStep }) {
                       </Link>
                     ) : (
                       <span
-                        className="flex cursor-not-allowed items-center rounded-md px-2.5 py-2 text-[13px] opacity-45"
+                        className="flex min-h-[42px] cursor-not-allowed items-center rounded-lg px-3 py-2 text-[13px] opacity-45"
                         style={{ color: 'var(--text-muted)' }}
                         title="Complete Personal Information first"
                       >

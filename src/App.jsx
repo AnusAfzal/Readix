@@ -52,14 +52,14 @@ export default function App() {
               },
               success: {
                 iconTheme: {
-                  primary: '#238636',
-                  secondary: '#FFFFFF',
+                  primary: 'var(--success)',
+                  secondary: 'var(--bg-surface)',
                 },
               },
               error: {
                 iconTheme: {
-                  primary: '#F85149',
-                  secondary: '#FFFFFF',
+                  primary: 'var(--danger)',
+                  secondary: 'var(--bg-surface)',
                 },
               },
             }}

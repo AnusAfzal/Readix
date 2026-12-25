@@ -1,7 +1,34 @@
 export const PROFILE_STORAGE_KEY = 'readix_profile_v1';
 export const THEME_STORAGE_KEY = 'readix-theme';
 
+export const LAYOUT_OPTIONS = [
+  {
+    id: 'classic',
+    name: 'Classic',
+    description: 'Balanced sections separated by hairline rules, the standard GitHub README layout.',
+  },
+  {
+    id: 'compact',
+    name: 'Compact',
+    description: 'Tighter vertical rhythm without dividers, for a crisp single-column profile.',
+  },
+  {
+    id: 'centered',
+    name: 'Centered',
+    description: 'Centered headings and badges inside a GitHub-supported HTML wrapper.',
+  },
+];
+
+export function prefersLightSystem() {
+  try {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+  } catch {
+    return false;
+  }
+}
+
 export const DEFAULT_PROFILE = {
+  layout: 'classic',
   personalInfo: {
     fullName: '',
     githubUsername: '',
@@ -52,6 +79,9 @@ export function loadProfileFromStorage() {
     if (!parsed || typeof parsed !== 'object') return DEFAULT_PROFILE;
 
     return {
+      layout: LAYOUT_OPTIONS.some((option) => option.id === parsed.layout)
+        ? parsed.layout
+        : DEFAULT_PROFILE.layout,
       personalInfo: {
         ...DEFAULT_PROFILE.personalInfo,
         ...(parsed.personalInfo || {}),
@@ -111,18 +141,33 @@ export function clearProfileStorage() {
   }
 }
 
-export function loadThemeFromStorage() {
+/**
+ * Returns the explicit saved preference, or null when the user has not chosen one.
+ */
+export function loadThemePreference() {
   try {
     const theme = window.localStorage.getItem(THEME_STORAGE_KEY);
-    return theme === 'light' || theme === 'dark' ? theme : 'dark';
+    return theme === 'light' || theme === 'dark' ? theme : null;
   } catch {
-    return 'dark';
+    return null;
   }
+}
+
+export function loadThemeFromStorage() {
+  return loadThemePreference() || (prefersLightSystem() ? 'light' : 'dark');
 }
 
 export function saveThemeToStorage(theme) {
   try {
     window.localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearThemePreference() {
+  try {
+    window.localStorage.removeItem(THEME_STORAGE_KEY);
   } catch {
     // Ignore storage errors
   }

@@ -27,7 +27,7 @@ function encodeBadgePart(label) {
   );
 }
 
-function buildTechBadgeUrl(tech) {
+export function buildTechBadgeUrl(tech) {
   const encodedName = encodeBadgePart(tech.name);
   const color = tech.badgeColor || '2F81F7';
   if (tech.logoSlug) {
@@ -61,6 +61,7 @@ export function generateMarkdown(profile) {
   const social = profile.socialLinks || {};
   const techState = profile.technologies || {};
   const projects = Array.isArray(profile.projects) ? profile.projects : [];
+  const layout = profile.layout || 'classic';
 
   const fullName = (personal.fullName || '').trim();
   const username = (personal.githubUsername || '').trim();
@@ -286,6 +287,16 @@ export function generateMarkdown(profile) {
 
   if (sections.length === 0) {
     return '';
+  }
+
+  // GitHub renders plain HTML wrappers in profile READMEs; classic output is
+  // preserved byte-for-byte for existing profiles and the default layout.
+  if (layout === 'compact') {
+    return `${sections.join('\n\n')}\n`;
+  }
+
+  if (layout === 'centered') {
+    return `<div align="center">\n\n${sections.join('\n\n---\n\n')}\n\n</div>\n`;
   }
 
   return `${sections.join('\n\n---\n\n')}\n`;

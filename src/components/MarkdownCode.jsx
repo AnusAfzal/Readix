@@ -5,17 +5,19 @@ export default function MarkdownCode({ markdown, embedded = false }) {
 
   return (
     <div
-      className={`flex flex-col ${embedded ? 'h-full' : 'overflow-hidden rounded-lg border'}`}
+      role="tabpanel"
+      aria-label="Markdown source"
+      className={`flex flex-col ${embedded ? 'h-full' : 'overflow-hidden rounded-[14px] border'}`}
       style={{
         borderColor: embedded ? undefined : 'var(--border-default)',
         backgroundColor: 'var(--bg-canvas)',
       }}
     >
       <div
-        className="flex items-center justify-between border-b px-4 py-2 text-xs"
+        className="flex items-center justify-between gap-3 border-b px-4 py-2.5 text-xs"
         style={{
-          borderColor: 'var(--border-default)',
-          backgroundColor: 'var(--bg-surface)',
+          borderColor: 'var(--border-muted)',
+          backgroundColor: 'var(--bg-elevated)',
           color: 'var(--text-secondary)',
         }}
       >
@@ -25,17 +27,14 @@ export default function MarkdownCode({ markdown, embedded = false }) {
             README.md
           </span>
         </div>
-        <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
+        <span className="shrink-0 font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
           {lines.length}L · {markdown.length}C
         </span>
       </div>
 
-      <div className="flex-1 overflow-auto p-4">
+      <div className="flex-1 overflow-auto p-4 sm:p-5">
         {markdown && markdown.trim() ? (
-          <pre
-            className="m-0 font-mono text-xs leading-6"
-            style={{ color: 'var(--text-primary)' }}
-          >
+          <pre className="m-0 font-mono text-xs leading-6" style={{ color: 'var(--text-primary)' }}>
             <code>
               {lines.map((line, index) => (
                 <div key={index} className="flex gap-3">

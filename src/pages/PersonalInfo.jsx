@@ -136,8 +136,8 @@ export default function PersonalInfo() {
               <button
                 type="button"
                 onClick={handleUseGitHubAvatar}
-                className="mt-2 text-xs font-medium hover:underline"
-                style={{ color: 'var(--accent-blue)' }}
+                className="mt-2.5 inline-flex min-h-[34px] items-center text-xs font-medium hover:underline"
+                style={{ color: 'var(--accent-link)' }}
               >
                 Use my GitHub avatar ({personalInfo.githubUsername.trim()}.png)
               </button>
@@ -158,7 +158,7 @@ export default function PersonalInfo() {
         {/* Live avatar preview */}
         {personalInfo.avatarUrl.trim() && (
           <div
-            className="flex items-center gap-3 rounded-md border p-3"
+            className="flex items-center gap-3 rounded-[10px] border p-3.5"
             style={{
               borderColor: 'var(--border-default)',
               backgroundColor: 'var(--bg-canvas)',

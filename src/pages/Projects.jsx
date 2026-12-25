@@ -41,15 +41,13 @@ export default function Projects() {
 
         {/* Added Projects List */}
         <div>
-          <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>
-              Added Projects ({projects.length})
-            </h2>
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="rd-eyebrow">Added Projects ({projects.length})</h2>
           </div>
 
           {projects.length === 0 ? (
             <div
-              className="flex flex-col items-center justify-center rounded-lg border border-dashed px-4 py-10 text-center"
+              className="flex flex-col items-center justify-center rounded-[12px] border border-dashed px-4 py-10 text-center"
               style={{
                 borderColor: 'var(--border-default)',
                 backgroundColor: 'var(--bg-canvas)',
@@ -72,11 +70,11 @@ export default function Projects() {
               {projects.map((project) => (
                 <li
                   key={project.id}
-                  className="flex flex-col justify-between gap-4 rounded-lg border p-4 sm:flex-row sm:items-start"
+                  className="flex flex-col justify-between gap-4 rounded-[12px] border p-4 sm:flex-row sm:items-start"
                   style={{
                     borderColor:
                       editingId === project.id
-                        ? 'var(--accent-blue)'
+                        ? 'var(--accent-border)'
                         : 'var(--border-default)',
                     backgroundColor: 'var(--bg-canvas)',
                   }}
@@ -100,7 +98,7 @@ export default function Projects() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 font-medium hover:underline"
-                        style={{ color: 'var(--accent-blue)' }}
+                        style={{ color: 'var(--accent-link)' }}
                       >
                         Repository <ExternalLink className="h-3 w-3" aria-hidden="true" />
                       </a>
@@ -110,7 +108,7 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-medium hover:underline"
-                          style={{ color: 'var(--accent-green)' }}
+                          style={{ color: 'var(--success)' }}
                         >
                           Live Demo <ExternalLink className="h-3 w-3" aria-hidden="true" />
                         </a>
@@ -123,12 +121,7 @@ export default function Projects() {
                       type="button"
                       onClick={() => setEditingId(project.id)}
                       aria-label={`Edit ${project.name}`}
-                      className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors hover:opacity-90"
-                      style={{
-                        borderColor: 'var(--border-default)',
-                        backgroundColor: 'var(--bg-surface)',
-                        color: 'var(--text-primary)',
-                      }}
+                      className="rd-btn rd-btn-secondary rd-btn-sm"
                     >
                       <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                       Edit
@@ -141,12 +134,8 @@ export default function Projects() {
                         removeProject(project.id);
                       }}
                       aria-label={`Remove ${project.name}`}
-                      className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors hover:opacity-90"
-                      style={{
-                        borderColor: 'var(--border-default)',
-                        backgroundColor: 'var(--bg-surface)',
-                        color: 'var(--danger)',
-                      }}
+                      className="rd-btn rd-btn-secondary rd-btn-sm"
+                      style={{ color: 'var(--danger)' }}
                     >
                       <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                       Remove

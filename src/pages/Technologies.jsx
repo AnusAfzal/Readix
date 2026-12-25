@@ -99,14 +99,14 @@ export default function Technologies() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search technologies..."
-            className="readix-input w-full py-1.5 pl-8 pr-8 text-[13px]"
+            className="readix-input w-full py-2 pl-9 pr-9 text-base sm:text-[13px]"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5"
+              className="absolute right-2 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full"
               style={{ color: 'var(--text-secondary)' }}
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -115,7 +115,7 @@ export default function Technologies() {
         </search>
 
         <span
-          className="inline-flex shrink-0 items-center self-start rounded-md border px-2.5 py-1.5 font-mono text-[11px] sm:self-auto"
+          className="inline-flex shrink-0 items-center self-start rounded-full border px-3 py-1.5 font-mono text-[11px] sm:self-auto"
           style={{
             borderColor: 'var(--border-default)',
             backgroundColor: 'var(--bg-canvas)',
@@ -140,14 +140,8 @@ export default function Technologies() {
               type="button"
               aria-pressed={isActive}
               onClick={() => setActiveCategory(category)}
-              className="rounded-md border px-2.5 py-1 text-xs font-medium transition-colors"
-              style={{
-                borderColor: isActive ? 'var(--accent-blue)' : 'var(--border-default)',
-                backgroundColor: isActive
-                  ? 'var(--accent-blue-subtle)'
-                  : 'var(--bg-canvas)',
-                color: isActive ? 'var(--text-primary)' : 'var(--text-secondary)',
-              }}
+              className="rd-chip min-h-[34px] px-3 py-1 text-xs font-medium"
+              data-active={isActive ? 'true' : 'false'}
             >
               {category}
             </button>
@@ -181,7 +175,7 @@ export default function Technologies() {
         </div>
       ) : (
         <div
-          className="rounded-md border py-8 text-center"
+          className="rounded-[12px] border py-8 text-center"
           style={{
             borderColor: 'var(--border-default)',
             backgroundColor: 'var(--bg-canvas)',
@@ -198,13 +192,13 @@ export default function Technologies() {
 
       {/* Custom Technologies */}
       <div
-        className="mt-6 rounded-md border p-4"
+        className="mt-6 rounded-[12px] border p-4 sm:p-5"
         style={{
           borderColor: 'var(--border-default)',
           backgroundColor: 'var(--bg-canvas)',
         }}
       >
-        <h2 className="text-[13px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+        <h2 className="text-[13px] font-medium" style={{ color: 'var(--text-primary)' }}>
           Custom Technology
         </h2>
         <p className="mt-0.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
@@ -226,7 +220,7 @@ export default function Technologies() {
               }}
               placeholder="e.g. Astro, Terraform"
               maxLength={40}
-              className="readix-input w-full px-3 py-1.5 text-[13px]"
+              className="readix-input w-full px-3.5 py-2 text-base sm:text-[13px]"
             />
           </div>
 
@@ -238,7 +232,7 @@ export default function Technologies() {
               id="custom-tech-category"
               value={customCategory}
               onChange={(e) => setCustomCategory(e.target.value)}
-              className="readix-input w-full px-2.5 py-1.5 text-[13px]"
+              className="readix-input w-full px-3 py-2 text-base sm:text-[13px]"
             >
               {TECHNOLOGY_CATEGORIES.map((cat) => (
                 <option key={cat} value={cat}>
@@ -251,12 +245,7 @@ export default function Technologies() {
           <div className="sm:col-span-2">
             <button
               type="submit"
-              className="inline-flex h-[34px] w-full items-center justify-center gap-1 rounded-md border px-3 text-[13px] font-medium transition-colors hover:opacity-90"
-              style={{
-                borderColor: 'var(--border-default)',
-                backgroundColor: 'var(--bg-surface)',
-                color: 'var(--text-primary)',
-              }}
+              className="rd-btn rd-btn-secondary rd-btn-sm mt-2 w-full sm:mt-0"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               Add

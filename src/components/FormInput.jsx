@@ -47,12 +47,12 @@ export default function FormInput({
     maxLength,
     'aria-invalid': error ? 'true' : 'false',
     'aria-describedby': describedBy,
-    className: 'readix-input w-full px-3 py-2 text-base sm:text-[13px] leading-snug',
+    className: 'readix-input w-full px-3.5 py-2.5 text-base sm:text-[13px] leading-snug',
     ...correctionProps,
   };
 
   return (
-    <div className="flex flex-col gap-1.5">
+    <div className="flex flex-col gap-2">
       <label
         htmlFor={id}
         className="text-[13px] font-medium"
@@ -65,7 +65,7 @@ export default function FormInput({
           </span>
         ) : (
           <span
-            className="ml-1.5 text-[11px] font-normal"
+            className="ml-2 text-[11px] font-normal"
             style={{ color: 'var(--text-muted)' }}
           >
             optional
@@ -76,7 +76,7 @@ export default function FormInput({
       {hint && (
         <span
           id={hintId}
-          className="text-xs leading-relaxed"
+          className="-mt-1 text-xs leading-relaxed"
           style={{ color: 'var(--text-secondary)' }}
         >
           {hint}
@@ -86,8 +86,9 @@ export default function FormInput({
       {multiline ? (
         <textarea
           {...sharedProps}
+          type={undefined}
           rows={rows}
-          className={`${sharedProps.className} min-h-[82px] resize-y`}
+          className={`${sharedProps.className} min-h-[88px] resize-y`}
         />
       ) : (
         <input {...sharedProps} type={type} />
@@ -96,7 +97,8 @@ export default function FormInput({
       {error && (
         <p
           id={errorId}
-          className="mt-0.5 flex items-start gap-1.5 text-xs font-medium"
+          role="alert"
+          className="flex items-start gap-1.5 text-xs font-medium"
           style={{ color: 'var(--danger)' }}
         >
           <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />

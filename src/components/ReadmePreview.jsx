@@ -3,20 +3,28 @@ import { BookOpen } from 'lucide-react';
 
 export default function ReadmePreview({ markdown, username, embedded = false }) {
   const displayHandle = (username || '').trim() || 'username';
+  const trimmed = (markdown || '').trim();
+  const isCentered =
+    trimmed.startsWith('<div align="center">') && trimmed.endsWith('</div>');
+  const previewMarkdown = isCentered
+    ? trimmed.slice('<div align="center">'.length, -'</div>'.length).trim()
+    : markdown;
 
   return (
     <div
-      className={`flex flex-col ${embedded ? 'h-full' : 'overflow-hidden rounded-lg border'}`}
+      role="tabpanel"
+      aria-label="Rendered README preview"
+      className={`flex flex-col ${embedded ? 'h-full' : 'overflow-hidden rounded-[14px] border'}`}
       style={{
         borderColor: embedded ? undefined : 'var(--border-default)',
         backgroundColor: 'var(--bg-canvas)',
       }}
     >
       <div
-        className="flex items-center justify-between border-b px-4 py-2 text-xs"
+        className="flex items-center justify-between gap-3 border-b px-4 py-2.5 text-xs"
         style={{
-          borderColor: 'var(--border-default)',
-          backgroundColor: 'var(--bg-surface)',
+          borderColor: 'var(--border-muted)',
+          backgroundColor: 'var(--bg-elevated)',
           color: 'var(--text-secondary)',
         }}
       >
@@ -35,9 +43,9 @@ export default function ReadmePreview({ markdown, username, embedded = false }) 
         </span>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-5 sm:p-6">
-        {markdown && markdown.trim() ? (
-          <div className="markdown-body">
+      <div className="flex-1 overflow-y-auto p-5 sm:p-7">
+        {previewMarkdown && previewMarkdown.trim() ? (
+          <div className={`markdown-body ${isCentered ? 'text-center [&_ul]:inline-block [&_ul]:text-left' : ''}`}>
             <Markdown
               components={{
                 a: ({ node, ...props }) => (
@@ -48,7 +56,7 @@ export default function ReadmePreview({ markdown, username, embedded = false }) 
                 ),
               }}
             >
-              {markdown}
+              {previewMarkdown}
             </Markdown>
           </div>
         ) : (

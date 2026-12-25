@@ -4,6 +4,8 @@ import {
   clearProfileStorage,
   loadProfileFromStorage,
   loadThemeFromStorage,
+  loadThemePreference,
+  prefersLightSystem,
   saveProfileToStorage,
   saveThemeToStorage,
 } from '../utils/storage';
@@ -13,13 +15,15 @@ const ProfileContext = createContext(null);
 export function ProfileProvider({ children }) {
   const [profile, setProfile] = useState(() => loadProfileFromStorage());
   const [theme, setTheme] = useState(() => loadThemeFromStorage());
+  const [hasExplicitTheme, setHasExplicitTheme] = useState(
+    () => loadThemePreference() !== null
+  );
 
   useEffect(() => {
     saveProfileToStorage(profile);
   }, [profile]);
 
   useEffect(() => {
-    saveThemeToStorage(theme);
     const meta = document.querySelector('meta[name="color-scheme"]');
     if (meta) {
       meta.setAttribute('content', theme);
@@ -28,10 +32,23 @@ export function ProfileProvider({ children }) {
   }, [theme]);
 
   useEffect(() => {
+    if (hasExplicitTheme || !window.matchMedia) return undefined;
+    const media = window.matchMedia('(prefers-color-scheme: light)');
+    const handleChange = (event) => setTheme(event.matches ? 'light' : 'dark');
+    media.addEventListener('change', handleChange);
+    return () => media.removeEventListener('change', handleChange);
+  }, [hasExplicitTheme]);
+
+  useEffect(() => {
     const handleStorage = (event) => {
       if (event.key === 'readix-theme') {
-        const nextTheme = event.newValue === 'light' ? 'light' : 'dark';
-        setTheme(nextTheme);
+        if (event.newValue === 'light' || event.newValue === 'dark') {
+          setTheme(event.newValue);
+          setHasExplicitTheme(true);
+        } else {
+          setHasExplicitTheme(false);
+          setTheme(prefersLightSystem() ? 'light' : 'dark');
+        }
       }
     };
     window.addEventListener('storage', handleStorage);
@@ -39,7 +56,19 @@ export function ProfileProvider({ children }) {
   }, []);
 
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => {
+      const next = prev === 'dark' ? 'light' : 'dark';
+      saveThemeToStorage(next);
+      return next;
+    });
+    setHasExplicitTheme(true);
+  }, []);
+
+  const setProfileLayout = useCallback((layout) => {
+    setProfile((prev) => ({
+      ...prev,
+      layout,
+    }));
   }, []);
 
   const updatePersonalInfo = useCallback((updates) => {
@@ -163,6 +192,7 @@ export function ProfileProvider({ children }) {
     profile,
     theme,
     toggleTheme,
+    setProfileLayout,
     updatePersonalInfo,
     updateAbout,
     toggleStat,

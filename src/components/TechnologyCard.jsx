@@ -105,22 +105,25 @@ export default function TechnologyCard({
   if (isCustom) {
     return (
       <div
-        className="flex items-center justify-between gap-2 rounded-md border px-3 py-2 text-[13px] font-medium"
+        className="flex min-h-[42px] items-center justify-between gap-2 rounded-lg border px-3 py-2 text-[13px] font-medium"
         style={{
-          borderColor: 'var(--accent-blue)',
-          backgroundColor: 'var(--accent-blue-subtle)',
+          borderColor: 'var(--accent-border)',
+          backgroundColor: 'var(--accent-soft)',
           color: 'var(--text-primary)',
         }}
       >
         <div className="flex min-w-0 items-center gap-2">
           <FaCode
             className="h-4 w-4 shrink-0"
-            style={{ color: 'var(--accent-blue)' }}
+            style={{ color: 'var(--accent-link)' }}
             aria-hidden="true"
           />
           <div className="min-w-0">
             <div className="truncate">{tech.name}</div>
-            <div className="truncate text-[11px] font-normal" style={{ color: 'var(--text-secondary)' }}>
+            <div
+              className="truncate text-[11px] font-normal"
+              style={{ color: 'var(--text-secondary)' }}
+            >
               {tech.category}
             </div>
           </div>
@@ -129,7 +132,7 @@ export default function TechnologyCard({
           type="button"
           onClick={() => onRemoveCustom(tech.id)}
           aria-label={`Remove custom technology ${tech.name}`}
-          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded transition-opacity hover:opacity-75"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-opacity hover:opacity-75"
           style={{ color: 'var(--text-secondary)' }}
         >
           <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -143,12 +146,10 @@ export default function TechnologyCard({
       type="button"
       aria-pressed={selected}
       onClick={() => onToggle(tech.id)}
-      className="flex w-full items-center justify-between gap-2 rounded-md border px-3 py-2 text-left text-[13px] font-medium transition-colors"
+      className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left text-[13px] font-medium transition-colors"
       style={{
-        borderColor: selected ? 'var(--accent-blue)' : 'var(--border-default)',
-        backgroundColor: selected
-          ? 'var(--accent-blue-subtle)'
-          : 'var(--bg-canvas)',
+        borderColor: selected ? 'var(--accent-border)' : 'var(--border-default)',
+        backgroundColor: selected ? 'var(--accent-soft)' : 'var(--bg-canvas)',
         color: 'var(--text-primary)',
       }}
     >
@@ -156,21 +157,14 @@ export default function TechnologyCard({
         <Icon
           className="h-4 w-4 shrink-0"
           style={{
-            color: selected ? 'var(--accent-blue)' : 'var(--text-secondary)',
+            color: selected ? 'var(--accent-link)' : 'var(--text-muted)',
           }}
           aria-hidden="true"
         />
         <span className="truncate">{tech.name}</span>
       </span>
 
-      <span
-        className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors"
-        style={{
-          borderColor: selected ? 'var(--accent-blue)' : 'var(--border-default)',
-          backgroundColor: selected ? 'var(--accent-blue)' : 'transparent',
-          color: '#FFFFFF',
-        }}
-      >
+      <span className="rd-checkbox" data-selected={selected ? 'true' : 'false'}>
         {selected && <Check className="h-2.5 w-2.5" aria-hidden="true" />}
       </span>
     </button>
